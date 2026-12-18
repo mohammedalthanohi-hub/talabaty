@@ -1,1 +1,6 @@
-const fs=require('fs');const path=require('path');const root=path.resolve(__dirname,'..');const out=path.join(root,'www');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});for(const file of ['index.html','manifest.json','sw.js']){fs.copyFileSync(path.join(root,file),path.join(out,file));}console.log('Web app copied to www');
+const fs = require('fs');
+const path = require('path');
+fs.mkdirSync('www', { recursive: true });
+for (const file of ['index.html', 'manifest.json', 'sw.js']) fs.copyFileSync(file, path.join('www', file));
+const xlsx = require.resolve('xlsx/dist/xlsx.full.min.js');
+fs.copyFileSync(xlsx, path.join('www', 'xlsx.full.min.js'));
