@@ -44,6 +44,8 @@ details{margin-top:10px}summary{cursor:pointer;color:#17663b;font-weight:bold;pa
 <section id="expiry" class="panel"><h2>متابعة تواريخ الانتهاء</h2><p class="muted">الأقرب انتهاءً أولاً، مع تنبيه للأصناف التي تنتهي خلال 30 يوماً والمنتهية.</p><div id="expiryList"></div></section>
 <section id="history" class="panel"><h2>سجل الطلبات</h2><div id="historyList"></div><button class="btn" id="exportHistory">تصدير سجل الطلبات Excel</button></section>
 </main>
+<script src="./scanner.js"></script>
+<script src="./export.js"></script>
 <script>
 const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let items=load('talabaty_items',[]),orders=load('talabaty_orders',[]),cart=[];
