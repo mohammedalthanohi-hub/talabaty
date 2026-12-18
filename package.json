@@ -10,7 +10,7 @@
     "@capacitor/android": "7.4.3",
     "@capacitor/core": "7.4.3",
     "@capacitor/barcode-scanner": "2.2.6",
-    "@capgo/capacitor-file-sharer": "^8.1.18",
+    "@capgo/capacitor-file-sharer": "7.0.0",
     "xlsx": "0.18.5"
   },
   "devDependencies": {
