@@ -35,6 +35,14 @@ jobs:
         run: npm run build
       - name: Add Android platform
         run: npx cap add android
+      - name: Set Android minimum SDK for barcode scanner
+        run: |
+          if ! grep -q 'minSdkVersion' android/variables.gradle; then
+            echo 'minSdkVersion setting not found in android/variables.gradle'
+            exit 1
+          fi
+          sed -i -E 's/minSdkVersion[[:space:]]*=[[:space:]]*[0-9]+/minSdkVersion = 26/' android/variables.gradle
+          grep 'minSdkVersion' android/variables.gradle
       - name: Sync Android
         run: npx cap sync android
       - name: Build debug APK
